@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exercícios - Métodos de Estudo em Bioquímica</title>
+
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --tx: #14202e;
+            --mut: #5b6b7c;
+            --ac: #0f766e;
+            --ok: #15803d;
+            --okb: #dcfce7;
+            --er: #b91c1c;
+            --erb: #fee2e2;
+            --bd: #d5dde6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1720;
+                --card: #18232f;
+                --tx: #e6edf3;
+                --mut: #9aa9b8;
+                --ac: #2dd4bf;
+                --ok: #4ade80;
+                --okb: #12351f;
+                --er: #f87171;
+                --erb: #3a1818;
+                --bd: #2c3b4a;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1720;
+            --card: #18232f;
+            --tx: #e6edf3;
+            --mut: #9aa9b8;
+            --ac: #2dd4bf;
+            --ok: #4ade80;
+            --okb: #12351f;
+            --er: #f87171;
+            --erb: #3a1818;
+            --bd: #2c3b4a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+
+        h2 {
+            font-size: 1rem;
+            margin: 16px 0 6px;
+        }
+
+        .voltar {
+            display: inline-block;
+            color: var(--ac);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            color: var(--mut);
+            font-size: .9rem;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--bd);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ac);
+            width: 0;
+            transition: width .3s;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 12px;
+        }
+
+        .q {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--bg);
+            color: var(--tx);
+            border: 2px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 8px;
+            font: inherit;
+            cursor: pointer;
+            min-height: 48px;
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color: var(--ac);
+        }
+
+        .opt:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .opt.ok {
+            background: var(--okb);
+            border-color: var(--ok);
+        }
+
+        .opt.er {
+            background: var(--erb);
+            border-color: var(--er);
+        }
+
+        .fb {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--bg);
+            border-left: 4px solid var(--ac);
+        }
+
+        .btn {
+            background: var(--ac);
+            color: #ffffff;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 14px;
+            min-height: 48px;
+        }
+
+        .btn:hover {
+            filter: brightness(.95);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: .8rem;
+            color: var(--mut);
+            margin-bottom: 8px;
+        }
+
+        .big {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--ac);
+            text-align: center;
+        }
+
+        .mi {
+            border-left: 4px solid var(--er);
+            padding: 6px 10px;
+            margin: 6px 0;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 12px;
+            }
+
+            h1 {
+                font-size: 1.25rem;
+            }
+
+            .card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Botão para voltar à página de Métodos -->
+        <a href="{{ url_for('metodos') }}" class="voltar">
+            ← Voltar para Métodos de Estudo
+        </a>
+
+        <h1>🔬 Quiz: Métodos de Estudo em Bioquímica</h1>
+
+        <div class="top">
+            <span>Bioquímica · Engenharia Biomédica</span>
+            <span id="st"></span>
+        </div>
+
+        <!-- Barra de progresso -->
+        <div class="bar">
+            <i id="pg"></i>
+        </div>
+
+        <!-- Área onde as questões serão exibidas -->
+        <div id="game" class="card"></div>
+
+    </main>
+
+    <script>
+
+        // ==========================================
+        // BANCO DE QUESTÕES
+        // ==========================================
+
+        var Q = [
+
+            {
+                t: "2.1 Qualitativos",
+
+                q: "Um método qualitativo responde principalmente a qual pergunta?",
+
+                o: [
+                    "Quanto existe da substância?",
+                    "A substância está presente ou ausente?",
+                    "Qual é a massa molecular da substância?",
+                    "Com que velocidade ela reage?"
+                ],
+
+                a: 1,
+
+                e: "Métodos qualitativos identificam a presença ou ausência de uma substância, geralmente por mudança de cor ou formação de precipitado, sem medir a quantidade."
+            },
+
+            {
+                t: "2.1 Qualitativos",
+
+                q: "O teste do biureto é usado para detectar:",
+
+                o: [
+                    "Açúcares redutores",
+                    "Amido",
+                    "Proteínas",
+                    "Colesterol"
+                ],
+
+                a: 2,
+
+                e: "O biureto detecta ligações peptídicas: em meio alcalino com cobre, a solução fica violeta/roxa na presença de proteínas."
+            },
+
+            {
+                t: "2.1 Qualitativos",
+
+                q: "Ao adicionar lugol (iodo) a uma amostra, ela fica azul-escura. Isso indica a presença de:",
+
+                o: [
+                    "Glicose",
+                    "Proteínas",
+                    "Amido",
+                    "Sacarose"
+                ],
+
+                a: 2,
+
+                e: "O iodo forma um complexo azul-escuro com o amido. É um teste qualitativo clássico para esse polissacarídeo."
+            },
+
+            {
+                t: "2.1 Qualitativos",
+
+                q: "Um precipitado alaranjado/cor de tijolo, após aquecimento, no teste de Benedict indica:",
+
+                o: [
+                    "Presença de açúcar redutor",
+                    "Presença de amido",
+                    "Presença de proteína",
+                    "Ausência de carboidratos"
+                ],
+
+                a: 0,
+
+                e: "O Benedict detecta açúcares redutores (como glicose). O açúcar reduz o cobre da solução, formando o precipitado colorido."
+            },
+
+            {
+                t: "2.2 Quantitativos",
+
+                q: "Qual é o objetivo de um método quantitativo?",
+
+                o: [
+                    "Apenas indicar se há a substância",
+                    "Determinar a quantidade ou a concentração da substância",
+                    "Descobrir o nome da substância",
+                    "Separar a substância dos demais componentes"
+                ],
+
+                a: 1,
+
+                e: "Métodos quantitativos fornecem um valor numérico: quantidade ou concentração da substância na amostra."
+            },
+
+            {
+                t: "2.2 Quantitativos",
+
+                q: "O que é uma curva de calibração (curva-padrão)?",
+
+                o: [
+                    "Gráfico de absorbância × concentração de soluções-padrão",
+                    "Gráfico de temperatura × tempo",
+                    "Gráfico de pH × volume de base",
+                    "Lista dos reagentes usados"
+                ],
+
+                a: 0,
+
+                e: "Com padrões de concentração conhecida, constrói-se um gráfico que depois permite descobrir a concentração de amostras desconhecidas a partir da absorbância."
+            },
+
+            {
+                t: "2.2 Quantitativos",
+
+                q: "Qual é a função do “branco” em uma análise espectrofotométrica?",
+
+                o: [
+                    "Aumentar a absorbância da amostra",
+                    "Zerar o aparelho, descontando a absorção do reagente e do solvente",
+                    "Servir como amostra de maior concentração",
+                    "Substituir a curva de calibração"
+                ],
+
+                a: 1,
+
+                e: "O branco contém todos os reagentes, exceto a substância analisada. Ao zerar o aparelho com ele, só a absorção da substância é medida."
+            },
+
+            {
+                t: "2.3 Espectrofotometria",
+
+                q: "Qual é o princípio da espectrofotometria?",
+
+                o: [
+                    "Medir a massa da amostra",
+                    "Medir a luz absorvida pela amostra em um comprimento de onda",
+                    "Medir o pH da amostra",
+                    "Contar partículas por volume"
+                ],
+
+                a: 1,
+
+                e: "O espectrofotômetro mede quanto da luz de um determinado comprimento de onda é absorvida ao atravessar a solução."
+            },
+
+            {
+                t: "2.3 Espectrofotometria",
+
+                q: "Pela Lei de Beer-Lambert, a absorbância é diretamente proporcional a:",
+
+                o: [
+                    "À temperatura da sala",
+                    "À concentração da substância que absorve luz",
+                    "Ao pH do tampão",
+                    "À cor da cubeta"
+                ],
+
+                a: 1,
+
+                e: "A = ε · l · c: a absorbância cresce proporcionalmente à concentração (c) e ao caminho óptico (l), dentro da faixa de linearidade."
+            },
+
+            {
+                t: "2.3 Espectrofotometria",
+
+                q: "Por que costuma-se medir no comprimento de onda de máxima absorção (λ máx)?",
+
+                o: [
+                    "Porque a luz fica invisível",
+                    "Porque há maior sensibilidade e menor erro",
+                    "Porque elimina a necessidade de branco",
+                    "Porque dispensa a cubeta"
+                ],
+
+                a: 1,
+
+                e: "No λ máx a substância absorve mais luz, o que aumenta a sensibilidade e reduz o erro relativo da medida."
+            },
+
+            {
+                t: "2.3 Cálculo",
+
+                q: "Uma amostra tem absorbância 0,40. Um padrão de 10 mg/dL tem absorbância 0,20 (faixa linear). Qual a concentração da amostra?",
+
+                o: [
+                    "5 mg/dL",
+                    "10 mg/dL",
+                    "20 mg/dL",
+                    "40 mg/dL"
+                ],
+
+                a: 2,
+
+                e: "A absorbância é proporcional à concentração: 0,40 é o dobro de 0,20, então a concentração é o dobro: 20 mg/dL."
+            },
+
+            {
+                t: "2.3 Cálculo",
+
+                q: "Uma amostra transmite 10% da luz (T = 10%). Qual é a sua absorbância? (A = 2 − log %T)",
+
+                o: [
+                    "0,1",
+                    "1",
+                    "2",
+                    "10"
+                ],
+
+                a: 1,
+
+                e: "A = 2 − log(10) = 2 − 1 = 1."
+            }
+
+        ];
+
+
+        // ==========================================
+        // VARIÁVEIS DO QUIZ
+        // ==========================================
+
+        var g = document.getElementById("game");
+
+        var ord;
+        var i;
+        var sc;
+        var ans;
+        var miss;
+
+
+        // ==========================================
+        // EMBARALHAR ELEMENTOS
+        // ==========================================
+
+        function sh(a) {
+
+            a = a.slice();
+
+            for (var k = a.length - 1; k > 0; k--) {
+
+                var j = Math.floor(Math.random() * (k + 1));
+
+                var t = a[k];
+
+                a[k] = a[j];
+
+                a[j] = t;
+
+            }
+
+            return a;
+
+        }
+
+
+        // ==========================================
+        // INICIAR O QUIZ
+        // ==========================================
+
+        function start() {
+
+            // Embaralha as 12 questões e seleciona 10
+            ord = sh(Q.map(function(_, k) {
+                return k;
+            })).slice(0, 10);
+
+            i = 0;
+
+            sc = 0;
+
+            miss = [];
+
+            show();
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR QUESTÃO
+        // ==========================================
+
+        function show() {
+
+            ans = false;
+
+            // Seleciona a questão atual
+            var d = Q[ord[i]];
+
+            // Embaralha as alternativas
+            var idx = sh([0, 1, 2, 3]);
+
+            // Atualiza informações do topo
+            document.getElementById("st").textContent =
+                "Questão " + (i + 1) + "/" + ord.length + " · ⭐ " + sc;
+
+            // Atualiza barra de progresso
+            document.getElementById("pg").style.width =
+                (i / ord.length * 100) + "%";
+
+            // Monta a estrutura da questão
+            g.innerHTML =
+                '<span class="tag"></span>' +
+                '<p class="q"></p>' +
+                '<div id="os"></div>' +
+                '<div id="fb"></div>';
+
+            // Insere o assunto
+            g.querySelector(".tag").textContent = d.t;
+
+            // Insere a pergunta
+            g.querySelector(".q").textContent = d.q;
+
+            // Local onde serão colocadas as alternativas
+            var os = document.getElementById("os");
+
+            // Cria os quatro botões
+            idx.forEach(function(k) {
+
+                var b = document.createElement("button");
+
+                b.className = "opt";
+
+                b.textContent = d.o[k];
+
+                b.dataset.k = k;
+
+                // Verifica a resposta selecionada
+                b.onclick = function() {
+                    pick(k, b);
+                };
+
+                os.appendChild(b);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // VERIFICAR RESPOSTA
+        // ==========================================
+
+        function pick(k, b) {
+
+            // Impede responder mais de uma vez
+            if (ans) {
+                return;
+            }
+
+            ans = true;
+
+            var d = Q[ord[i]];
+
+            var ok = k == d.a;
+
+            // Atualiza pontuação
+            if (ok) {
+
+                sc++;
+
+            } else {
+
+                // Guarda o índice da questão errada
+                miss.push(ord[i]);
+
+            }
+
+            // Desativa os botões e destaca a alternativa correta
+            document.querySelectorAll(".opt").forEach(function(x) {
+
+                x.disabled = true;
+
+                if (+x.dataset.k == d.a) {
+
+                    x.classList.add("ok");
+
+                }
+
+            });
+
+            // Destaca a resposta incorreta selecionada
+            if (!ok) {
+
+                b.classList.add("er");
+
+            }
+
+            // Mostra o feedback
+            var f = document.getElementById("fb");
+
+            f.innerHTML =
+                '<div class="fb"><b></b> <span></span></div>' +
+                '<button class="btn" id="nx"></button>';
+
+            f.querySelector("b").textContent =
+                ok ? "✅ Correto!" : "❌ Não foi dessa vez.";
+
+            f.querySelector("span").textContent = d.e;
+
+            // Botão para avançar
+            var n = document.getElementById("nx");
+
+            n.textContent =
+                i < ord.length - 1 ? "Próxima →" : "Ver resultado";
+
+            n.onclick = function() {
+
+                i++;
+
+                if (i < ord.length) {
+
+                    show();
+
+                } else {
+
+                    end();
+
+                }
+
+            };
+
+            // Atualiza a pontuação
+            document.getElementById("st").textContent =
+                "Questão " + (i + 1) + "/" + ord.length + " · ⭐ " + sc;
+
+        }
+
+
+        // ==========================================
+        // RESULTADO FINAL
+        // ==========================================
+
+        function end() {
+
+            // Completa a barra de progresso
+            document.getElementById("pg").style.width = "100%";
+
+            // Calcula a porcentagem
+            var p = Math.round(sc / ord.length * 100);
+
+            // Mensagem de acordo com o resultado
+            var m =
+                p == 100
+                    ? "Perfeito! Você domina os métodos. 🏆"
+
+                    : p >= 70
+                    ? "Muito bom! Revise os pontos que errou. 👏"
+
+                    : p >= 40
+                    ? "Bom começo, vale revisar curva de calibração e Beer-Lambert. 📚"
+
+                    : "Releia o conteúdo e tente de novo, você chega lá! 💪";
+
+
+            // Monta a tela final
+            g.innerHTML =
+                '<div class="big"></div>' +
+                '<p style="text-align:center"></p>' +
+                '<div id="ml"></div>' +
+                '<div style="text-align:center">' +
+                    '<button class="btn">Jogar novamente</button>' +
+                '</div>';
+
+            // Mostra pontuação
+            g.querySelector(".big").textContent =
+                sc + "/" + ord.length;
+
+            // Mostra mensagem
+            g.querySelector("p").textContent = m;
+
+
+            // ======================================
+            // REVISÃO DAS QUESTÕES ERRADAS
+            // ======================================
+
+            if (miss.length) {
+
+                var ml = document.getElementById("ml");
+
+                var h = document.createElement("h2");
+
+                h.textContent = "Para revisar";
+
+                ml.appendChild(h);
+
+                miss.forEach(function(k) {
+
+                    var d = Q[k];
+
+                    var x = document.createElement("div");
+
+                    x.className = "mi";
+
+                    x.textContent =
+                        d.q + " → " + d.o[d.a] + ". " + d.e;
+
+                    ml.appendChild(x);
+
+                });
+
+            }
+
+
+            // ======================================
+            // RECOMEÇAR QUIZ
+            // ======================================
+
+            g.querySelector(".btn").onclick = start;
+
+            document.getElementById("st").textContent =
+                "Fim de jogo";
+
+        }
+
+
+        // ==========================================
+        // COMEÇAR AUTOMATICAMENTE
+        // ==========================================
+
+        start();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proteínas - Bioquímica</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/tampao.css') }}">
+</head>
+
+<body class="pagina-tampao">
+
+    <main class="area-tampao">
+
+        <section class="painel-tampao">
+
+            <h1>Matéria: Proteínas</h1>
+
+            <!-- Conteúdo de estudo em uma aba expansível -->
+            <div class="conteudo-agua">
+
+                <details class="topico-agua">
+
+                    <summary>
+                        <span>Explicação</span>
+                        <span class="seta-agua"></span>
+                    </summary>
+
+                    <div class="texto-agua">
+
+                        <h2>3.1 – Aminoácidos, peptídeos e proteínas</h2>
+
+                        <h3>Estrutura geral dos aminoácidos</h3>
+
+                        <p>
+                            Os aminoácidos são moléculas orgânicas que funcionam como
+                            unidades fundamentais (monômeros) formadoras dos peptídeos
+                            e das proteínas.
+                        </p>
+
+                        <p>
+                            Os 20 aminoácidos padrão encontrados nas proteínas possuem
+                            uma estrutura básica em comum, formada por um carbono central
+                            chamado carbono alfa (Cα), ligado a quatro grupos:
+                        </p>
+
+                        <ul>
+                            <li>Grupo amino (−NH₂);</li>
+                            <li>Grupo carboxila (−COOH);</li>
+                            <li>Um átomo de hidrogênio (−H);</li>
+                            <li>Uma cadeia lateral variável chamada grupo R.</li>
+                        </ul>
+
+                        <div class="ilustracao-agua">
+
+                            <svg viewBox="0 0 440 260" role="img"
+                                 aria-label="Estrutura geral de um aminoácido">
+
+                                <line x1="220" y1="125" x2="220" y2="55"
+                                      stroke="#8b70b5" stroke-width="4"/>
+
+                                <line x1="220" y1="125" x2="220" y2="205"
+                                      stroke="#8b70b5" stroke-width="4"/>
+
+                                <line x1="220" y1="125" x2="105" y2="125"
+                                      stroke="#8b70b5" stroke-width="4"/>
+
+                                <line x1="220" y1="125" x2="335" y2="125"
+                                      stroke="#8b70b5" stroke-width="4"/>
+
+                                <circle cx="220" cy="125" r="28"
+                                        fill="#9b75c8"/>
+
+                                <text x="220" y="133" text-anchor="middle"
+                                      fill="white" font-size="20"
+                                      font-weight="bold">Cα</text>
+
+                                <text x="220" y="35" text-anchor="middle"
+                                      fill="#49345f" font-size="19"
+                                      font-weight="bold">H</text>
+
+                                <text x="220" y="232" text-anchor="middle"
+                                      fill="#49345f" font-size="19"
+                                      font-weight="bold">R</text>
+
+                                <text x="65" y="132" text-anchor="middle"
+                                      fill="#49345f" font-size="18"
+                                      font-weight="bold">NH₂</text>
+
+                                <text x="375" y="132" text-anchor="middle"
+                                      fill="#49345f" font-size="18"
+                                      font-weight="bold">COOH</text>
+
+                                <text x="220" y="255" text-anchor="middle"
+                                      fill="#766b80" font-size="12">
+                                    Representação simplificada
+                                </text>
+
+                            </svg>
+
+                            <p class="legenda-agua">
+                                Estrutura geral de um aminoácido: o grupo R é a parte
+                                variável que diferencia cada aminoácido.
+                            </p>
+
+                        </div>
+
+                        <p>
+                            O grupo R é responsável pelas diferenças entre os aminoácidos,
+                            determinando características como tamanho, carga elétrica,
+                            polaridade, afinidade pela água e reatividade química.
+                        </p>
+
+                        <h3>Estereoquímica dos aminoácidos</h3>
+
+                        <p>
+                            Com exceção da glicina, os aminoácidos possuem um carbono
+                            alfa quiral, ou seja, ligado a quatro grupos diferentes.
+                            Essa característica permite a existência de duas formas
+                            espaciais chamadas enantiômeros D e L.
+                        </p>
+
+                        <p>
+                            Nas proteínas produzidas pelos ribossomos dos seres vivos,
+                            os aminoácidos encontrados são praticamente todos da
+                            configuração L.
+                        </p>
+
+                        <hr>
+
+                        <h3>Comportamento ácido-base: zwitteríon e ponto isoelétrico</h3>
+
+                        <p>
+                            Os aminoácidos apresentam comportamento ácido e básico,
+                            podendo reagir tanto com ácidos quanto com bases. Por isso,
+                            são classificados como substâncias anfóteras.
+                        </p>
+
+                        <p>
+                            Em solução aquosa e em pH fisiológico, aproximadamente 7,4,
+                            o grupo carboxila perde um próton e fica com carga negativa
+                            (−COO⁻), enquanto o grupo amino recebe um próton e fica
+                            com carga positiva (−NH₃⁺).
+                        </p>
+
+                        <p>
+                            Essa forma apresenta cargas positivas e negativas ao mesmo
+                            tempo, mas sua carga elétrica total é igual a zero.
+                            Ela recebe o nome de <b>zwitteríon</b> ou íon dipolar.
+                        </p>
+
+                        <div class="formula-agua">
+                            NH₃⁺ — CHR — COO⁻
+                        </div>
+
+                        <p>
+                            O <b>ponto isoelétrico (pI)</b> é o valor de pH no qual
+                            o aminoácido apresenta carga elétrica líquida igual a zero.
+                        </p>
+
+                        <div class="resumo-agua">
+                            <h3>Para lembrar!</h3>
+                            <p>
+                                O grupo R diferencia os aminoácidos. O zwitteríon
+                                apresenta cargas positivas e negativas simultaneamente,
+                                mas carga líquida igual a zero.
+                            </p>
+                        </div>
+
+                        <hr>
+
+                        <h3>Classificação dos aminoácidos</h3>
+
+                        <p>
+                            Os aminoácidos podem ser classificados de acordo com as
+                            características químicas do grupo R, principalmente sua
+                            polaridade e carga elétrica em pH fisiológico.
+                        </p>
+
+                        <div class="tabela-agua">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Classificação</th>
+                                        <th>Características</th>
+                                        <th>Exemplos</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Apolares alifáticos</td>
+                                        <td>São hidrofóbicos e tendem a evitar o contato
+                                            com a água.</td>
+                                        <td>Glicina, alanina, prolina, valina,
+                                            leucina, isoleucina e metionina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Apolares aromáticos</td>
+                                        <td>Possuem anéis aromáticos e absorvem
+                                            luz ultravioleta.</td>
+                                        <td>Fenilalanina, tirosina e triptofano.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Polares não carregados</td>
+                                        <td>São hidrofílicos e podem formar ligações
+                                            de hidrogênio com a água.</td>
+                                        <td>Serina, treonina, cisteína,
+                                            asparagina e glutamina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Carregados positivamente (básicos)</td>
+                                        <td>Apresentam carga positiva em pH fisiológico.</td>
+                                        <td>Lisina, arginina e histidina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Carregados negativamente (ácidos)</td>
+                                        <td>Apresentam carga negativa em pH fisiológico.</td>
+                                        <td>Aspartato e glutamato.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <h3>Aminoácidos essenciais e não essenciais</h3>
+
+                        <p>
+                            Os aminoácidos também podem ser classificados de acordo
+                            com a capacidade do organismo de produzi-los.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <b>Essenciais:</b> não são produzidos em quantidade
+                                suficiente pelo organismo e precisam ser obtidos
+                                pela alimentação.
+                            </li>
+
+                            <li>
+                                <b>Não essenciais:</b> podem ser sintetizados
+                                pelo próprio organismo.
+                            </li>
+                        </ul>
+
+                        <p>
+                            A cisteína possui uma característica importante: seu grupo
+                            tiol (−SH) pode reagir com o grupo tiol de outra cisteína,
+                            formando uma ligação dissulfeto (−S−S−). A união de duas
+                            cisteínas recebe o nome de cistina.
+                        </p>
+
+                        <hr>
+
+                        <h3>Peptídeos e ligação peptídica</h3>
+
+                        <p>
+                            Os aminoácidos se unem por meio de uma ligação covalente
+                            chamada <b>ligação peptídica</b>. Essa ligação acontece
+                            entre o grupo carboxila de um aminoácido e o grupo amino
+                            de outro.
+                        </p>
+
+                        <p>
+                            Durante essa união ocorre uma reação de condensação,
+                            também chamada de desidratação, com liberação de uma
+                            molécula de água (H₂O).
+                        </p>
+
+                        <div class="formula-agua">
+                            Aminoácido + Aminoácido → Peptídeo + H₂O
+                        </div>
+
+                        <p>
+                            A ligação peptídica é rígida e apresenta caráter parcial
+                            de dupla ligação devido à ressonância eletrônica.
+                            Por isso, não existe rotação livre ao redor da ligação C−N.
+                        </p>
+
+                        <h3>Extremidades de uma cadeia polipeptídica</h3>
+
+                        <p>
+                            Uma cadeia polipeptídica apresenta duas extremidades
+                            diferentes:
+                        </p>
+
+                        <ul>
+                            <li>
+                                <b>N-terminal:</b> extremidade que apresenta
+                                o grupo amino livre.
+                            </li>
+
+                            <li>
+                                <b>C-terminal:</b> extremidade que apresenta
+                                o grupo carboxila livre.
+                            </li>
+                        </ul>
+
+                        <h3>Classificação das cadeias</h3>
+
+                        <ul>
+                            <li>
+                                <b>Dipeptídeo:</b> formado por dois aminoácidos.
+                            </li>
+
+                            <li>
+                                <b>Tripeptídeo:</b> formado por três aminoácidos.
+                            </li>
+
+                            <li>
+                                <b>Oligopeptídeo:</b> formado por uma pequena
+                                quantidade de aminoácidos.
+                            </li>
+
+                            <li>
+                                <b>Polipeptídeo:</b> cadeia mais longa formada
+                                por vários aminoácidos.
+                            </li>
+
+                            <li>
+                                <b>Proteína:</b> macromolécula formada por uma
+                                ou mais cadeias polipeptídicas organizadas
+                                em uma estrutura tridimensional específica.
+                            </li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>3.2 – Estrutura das proteínas</h2>
+
+                        <p>
+                            As proteínas são moléculas grandes formadas por cadeias
+                            de aminoácidos. Sua função depende diretamente da maneira
+                            como essas cadeias se organizam no espaço.
+                        </p>
+
+                        <p>
+                            A organização estrutural das proteínas é dividida em
+                            quatro níveis: estrutura primária, secundária, terciária
+                            e quaternária.
+                        </p>
+
+                        <h3>Estrutura primária</h3>
+
+                        <p>
+                            É a sequência linear dos aminoácidos que formam
+                            a cadeia polipeptídica. A ordem desses aminoácidos
+                            é determinada pela informação genética.
+                        </p>
+
+                        <p>
+                            A estrutura primária é mantida principalmente pelas
+                            ligações peptídicas entre os aminoácidos.
+                        </p>
+
+                        <h3>Estrutura secundária</h3>
+
+                        <p>
+                            É o arranjo espacial local e organizado de partes
+                            da cadeia polipeptídica. Os principais exemplos são
+                            a alfa-hélice (α-hélice) e a folha-beta (β-pregueada).
+                        </p>
+
+                        <h3>Alfa-hélice (α-hélice)</h3>
+
+                        <p>
+                            Na alfa-hélice, a cadeia polipeptídica se enrola
+                            formando uma estrutura semelhante a uma espiral.
+                            Ela é estabilizada por ligações de hidrogênio
+                            entre os grupos da cadeia principal.
+                        </p>
+
+                        <div class="ilustracao-agua">
+
+                            <svg viewBox="0 0 440 190" role="img"
+                                 aria-label="Representação simplificada de uma alfa-hélice">
+
+                                <path d="M65 95
+                                         C90 20, 130 20, 155 95
+                                         S220 170, 245 95
+                                         S310 20, 335 95
+                                         S390 170, 410 95"
+                                      fill="none"
+                                      stroke="#9b75c8"
+                                      stroke-width="9"
+                                      stroke-linecap="round"/>
+
+                                <path d="M65 95
+                                         C90 20, 130 20, 155 95
+                                         S220 170, 245 95
+                                         S310 20, 335 95
+                                         S390 170, 410 95"
+                                      fill="none"
+                                      stroke="#d8c6ee"
+                                      stroke-width="3"
+                                      stroke-linecap="round"/>
+
+                                <text x="220" y="185" text-anchor="middle"
+                                      fill="#49345f" font-size="13">
+                                    Representação esquemática
+                                </text>
+
+                            </svg>
+
+                            <p class="legenda-agua">
+                                A alfa-hélice apresenta formato espiralado.
+                            </p>
+
+                        </div>
+
+                        <h3>Folha-beta (β-pregueada)</h3>
+
+                        <p>
+                            Na folha-beta, segmentos da cadeia polipeptídica
+                            ficam lado a lado, formando uma estrutura em
+                            zigue-zague. A organização é estabilizada por
+                            ligações de hidrogênio entre os segmentos.
+                        </p>
+
+                        <p>
+                            As fitas-beta podem apresentar duas organizações:
+                        </p>
+
+                        <ul>
+                            <li>
+                                <b>Paralela:</b> as cadeias seguem no mesmo sentido.
+                            </li>
+
+                            <li>
+                                <b>Antiparalela:</b> as cadeias seguem em sentidos opostos.
+                            </li>
+                        </ul>
+
+                        <div class="ilustracao-agua">
+
+                            <svg viewBox="0 0 440 190" role="img"
+                                 aria-label="Representação de uma folha beta pregueada">
+
+                                <g fill="none" stroke="#9b75c8" stroke-width="7"
+                                   stroke-linejoin="round">
+
+                                    <path d="M65 45 L110 65 L155 45 L200 65 L245 45"/>
+                                    <path d="M65 130 L110 110 L155 130 L200 110 L245 130"/>
+
+                                    <path d="M285 45 L330 65 L375 45 L410 65"/>
+                                    <path d="M285 130 L330 110 L375 130 L410 110"/>
+
+                                </g>
+
+                                <g stroke="#8b70b5" stroke-width="2"
+                                   stroke-dasharray="5 4">
+
+                                    <line x1="110" y1="70" x2="110" y2="105"/>
+                                    <line x1="155" y1="50" x2="155" y2="125"/>
+                                    <line x1="200" y1="70" x2="200" y2="105"/>
+                                    <line x1="330" y1="70" x2="330" y2="105"/>
+                                    <line x1="375" y1="50" x2="375" y2="125"/>
+
+                                </g>
+
+                                <text x="220" y="175" text-anchor="middle"
+                                      fill="#49345f" font-size="13">
+                                    Segmentos unidos por ligações de hidrogênio
+                                </text>
+
+                            </svg>
+
+                            <p class="legenda-agua">
+                                Representação simplificada de segmentos de folha-beta.
+                            </p>
+
+                        </div>
+
+                        <h3>Estrutura terciária</h3>
+
+                        <p>
+                            É o formato tridimensional completo de uma única
+                            cadeia polipeptídica. Ocorre quando a cadeia se dobra
+                            e aproxima aminoácidos que podem estar distantes
+                            na sequência original.
+                        </p>
+
+                        <p>
+                            Essa estrutura é estabilizada por diferentes interações
+                            entre os grupos R dos aminoácidos:
+                        </p>
+
+                        <ul>
+                            <li>Interações hidrofóbicas;</li>
+                            <li>Ligações de hidrogênio;</li>
+                            <li>Interações iônicas ou pontes salinas;</li>
+                            <li>Forças de Van der Waals;</li>
+                            <li>Pontes dissulfeto.</li>
+                        </ul>
+
+                        <h3>Estrutura quaternária</h3>
+
+                        <p>
+                            A estrutura quaternária ocorre quando duas ou mais
+                            cadeias polipeptídicas se associam para formar
+                            uma proteína funcional.
+                        </p>
+
+                        <p>
+                            Cada cadeia associada é chamada de subunidade.
+                            Um exemplo importante é a hemoglobina, formada
+                            por quatro subunidades.
+                        </p>
+
+                        <div class="tabela-agua">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Estrutura</th>
+                                        <th>Característica principal</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Primária</td>
+                                        <td>Sequência de aminoácidos.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Secundária</td>
+                                        <td>Organização local em alfa-hélice e folha-beta.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Terciária</td>
+                                        <td>Enovelamento tridimensional de uma cadeia.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Quaternária</td>
+                                        <td>Associação de duas ou mais subunidades.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <div class="resumo-agua">
+                            <h3>Para lembrar!</h3>
+                            <p>
+                                A estrutura primária é a sequência; a secundária
+                                é a organização local; a terciária é o formato
+                                tridimensional de uma cadeia; e a quaternária
+                                é a união de várias cadeias.
+                            </p>
+                        </div>
+
+                        <hr>
+
+                        <h3>Classificação das proteínas quanto à forma</h3>
+
+                        <p>
+                            As proteínas podem ser classificadas de acordo
+                            com sua organização e formato.
+                        </p>
+
+                        <h3>Proteínas fibrosas</h3>
+
+                        <p>
+                            São proteínas organizadas em filamentos ou folhas,
+                            geralmente pouco solúveis em água. Sua principal
+                            função está relacionada à sustentação e resistência
+                            dos tecidos.
+                        </p>
+
+                        <p><b>Exemplos:</b></p>
+
+                        <ul>
+                            <li>
+                                <b>Colágeno:</b> proporciona resistência aos
+                                tecidos, como tendões e cartilagens.
+                            </li>
+
+                            <li>
+                                <b>Queratina:</b> encontrada nos cabelos,
+                                pelos e unhas.
+                            </li>
+
+                            <li>
+                                <b>Elastina:</b> proporciona elasticidade
+                                aos tecidos.
+                            </li>
+
+                            <li>
+                                <b>Fibroína:</b> proteína presente na seda.
+                            </li>
+                        </ul>
+
+                        <h3>Proteínas globulares</h3>
+
+                        <p>
+                            São proteínas que apresentam formato compacto,
+                            geralmente arredondado. Muitas são solúveis
+                            em água e participam de funções metabólicas,
+                            transporte e defesa.
+                        </p>
+
+                        <p><b>Exemplos:</b></p>
+
+                        <ul>
+                            <li>Hemoglobina;</li>
+                            <li>Mioglobina;</li>
+                            <li>Enzimas;</li>
+                            <li>Anticorpos.</li>
+                        </ul>
+
+                        <h3>Proteínas simples e conjugadas</h3>
+
+                        <p>
+                            Também podem ser classificadas de acordo com
+                            sua composição química.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <b>Simples:</b> são formadas somente por
+                                aminoácidos. Exemplos: albumina e quimotripsina.
+                            </li>
+
+                            <li>
+                                <b>Conjugadas:</b> apresentam uma parte proteica
+                                associada a uma substância não proteica,
+                                chamada grupo prostético.
+                            </li>
+                        </ul>
+
+                        <p>Exemplos de proteínas conjugadas:</p>
+
+                        <ul>
+                            <li>
+                                Hemoproteínas: possuem grupo heme.
+                            </li>
+
+                            <li>
+                                Lipoproteínas: possuem lipídios.
+                            </li>
+
+                            <li>
+                                Glicoproteínas: possuem carboidratos.
+                            </li>
+
+                            <li>
+                                Metaloproteínas: possuem íons metálicos.
+                            </li>
+                        </ul>
+
+                        <hr>
+
+                        <h3>Desnaturação proteica</h3>
+
+                        <p>
+                            A desnaturação é a perda da conformação tridimensional
+                            natural de uma proteína. Quando isso acontece,
+                            sua estrutura pode ser alterada e sua função biológica
+                            pode ser prejudicada ou perdida.
+                        </p>
+
+                        <p>
+                            A desnaturação geralmente afeta as estruturas
+                            secundária, terciária e quaternária, mas não rompe
+                            as ligações peptídicas da estrutura primária.
+                        </p>
+
+                        <h3>Principais agentes desnaturantes</h3>
+
+                        <ul>
+                            <li>Temperaturas elevadas;</li>
+                            <li>Variações extremas de pH;</li>
+                            <li>Solventes orgânicos;</li>
+                            <li>Ureia e guanidina;</li>
+                            <li>Detergentes.</li>
+                        </ul>
+
+                        <h3>Exemplo do cotidiano: cozimento do ovo</h3>
+
+                        <p>
+                            Quando um ovo é aquecido, as proteínas presentes
+                            na clara sofrem desnaturação e se agregam.
+                            Por isso, a clara passa de transparente e líquida
+                            para branca e mais consistente.
+                        </p>
+
+                        <div class="ilustracao-agua">
+
+                            <svg viewBox="0 0 440 170" role="img"
+                                 aria-label="Representação de ovo cru e ovo cozido">
+
+                                <ellipse cx="115" cy="80" rx="65" ry="45"
+                                         fill="#f5e8c8" stroke="#c6a96d"
+                                         stroke-width="3"/>
+
+                                <ellipse cx="115" cy="80" rx="22" ry="19"
+                                         fill="#e7b53e"/>
+
+                                <ellipse cx="325" cy="80" rx="65" ry="45"
+                                         fill="#fff5d9" stroke="#c6a96d"
+                                         stroke-width="3"/>
+
+                                <circle cx="325" cy="80" r="24"
+                                        fill="#e7b53e"/>
+
+                                <text x="115" y="145" text-anchor="middle"
+                                      fill="#49345f" font-size="15">
+                                    Ovo cru
+                                </text>
+
+                                <text x="325" y="145" text-anchor="middle"
+                                      fill="#49345f" font-size="15">
+                                    Ovo cozido
+                                </text>
+
+                            </svg>
+
+                            <p class="legenda-agua">
+                                O calor provoca a desnaturação das proteínas da clara.
+                            </p>
+
+                        </div>
+
+                        <h3>Chaperonas moleculares</h3>
+
+                        <p>
+                            As chaperonas são proteínas que auxiliam outras
+                            proteínas a adquirirem sua conformação tridimensional
+                            correta. Elas ajudam a evitar o enovelamento inadequado
+                            e a formação de agregados.
+                        </p>
+
+                        <hr>
+
+                        <h2>3.3 – Funções das proteínas</h2>
+
+                        <p>
+                            As proteínas participam de praticamente todos
+                            os processos celulares. Sua forma tridimensional
+                            permite interagir com outras moléculas e realizar
+                            funções específicas no organismo.
+                        </p>
+
+                        <div class="tabela-agua">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Função</th>
+                                        <th>O que fazem?</th>
+                                        <th>Exemplos</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Catálise enzimática</td>
+                                        <td>Aceleram reações químicas do organismo.</td>
+                                        <td>Amilase, catalase, pepsina e tripsina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Sustentação estrutural</td>
+                                        <td>Proporcionam resistência, sustentação e elasticidade.</td>
+                                        <td>Colágeno, queratina e elastina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Transporte</td>
+                                        <td>Transportam gases, íons e outras substâncias.</td>
+                                        <td>Hemoglobina, albumina e transferrina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Armazenamento</td>
+                                        <td>Armazenam substâncias importantes para o organismo.</td>
+                                        <td>Mioglobina e ferritina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Movimento</td>
+                                        <td>Participam da contração muscular e dos movimentos celulares.</td>
+                                        <td>Actina e miosina.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Defesa</td>
+                                        <td>Atuam na proteção do organismo contra agentes estranhos.</td>
+                                        <td>Anticorpos e proteínas do complemento.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Regulação e sinalização</td>
+                                        <td>Participam da comunicação e regulação das atividades celulares.</td>
+                                        <td>Insulina, glucagon e receptores celulares.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Tamponamento e osmolaridade</td>
+                                        <td>Contribuem para o equilíbrio do pH e da pressão osmótica.</td>
+                                        <td>Albumina e hemoglobina.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <h3>Catálise enzimática</h3>
+
+                        <p>
+                            As enzimas são proteínas que aceleram as reações
+                            químicas do organismo, diminuindo a energia de
+                            ativação necessária para que elas aconteçam.
+                        </p>
+
+                        <p>
+                            Elas são fundamentais para processos como digestão,
+                            produção de energia e síntese de moléculas.
+                        </p>
+
+                        <h3>Transporte de substâncias</h3>
+
+                        <p>
+                            Algumas proteínas transportam substâncias pelo
+                            organismo ou através das membranas celulares.
+                        </p>
+
+                        <p>
+                            Um exemplo é a hemoglobina, que transporta oxigênio
+                            dos pulmões para os tecidos.
+                        </p>
+
+                        <h3>Defesa do organismo</h3>
+
+                        <p>
+                            Os anticorpos são proteínas produzidas pelo sistema
+                            imunológico que reconhecem estruturas estranhas,
+                            como vírus e bactérias, contribuindo para a defesa
+                            do organismo.
+                        </p>
+
+                        <h3>Movimento e contração muscular</h3>
+
+                        <p>
+                            A actina e a miosina são proteínas responsáveis
+                            pela contração muscular. Elas interagem utilizando
+                            energia proveniente do ATP, permitindo a realização
+                            dos movimentos.
+                        </p>
+
+                        <hr>
+
+                        <h2>Mioglobina e hemoglobina</h2>
+
+                        <p>
+                            A mioglobina e a hemoglobina são proteínas globulares
+                            que possuem grupo heme e estão relacionadas ao oxigênio.
+                            Apesar dessa semelhança, apresentam funções diferentes.
+                        </p>
+
+                        <div class="tabela-agua">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mioglobina</th>
+                                        <th>Hemoglobina</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Possui uma única cadeia polipeptídica.</td>
+                                        <td>Possui quatro subunidades (α₂β₂).</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>É encontrada nos músculos esquelético e cardíaco.</td>
+                                        <td>É encontrada nas hemácias (eritrócitos).</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Armazena oxigênio nos músculos.</td>
+                                        <td>Transporta oxigênio dos pulmões aos tecidos.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Apresenta alta afinidade pelo oxigênio.</td>
+                                        <td>Apresenta cooperatividade na ligação com o oxigênio.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Possui curva de saturação hiperbólica.</td>
+                                        <td>Possui curva de saturação sigmoide.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <h3>Mioglobina</h3>
+
+                        <p>
+                            A mioglobina é uma proteína encontrada nos músculos
+                            e possui a função de armazenar oxigênio, disponibilizando-o
+                            quando necessário durante a atividade muscular.
+                        </p>
+
+                        <h3>Hemoglobina</h3>
+
+                        <p>
+                            A hemoglobina é encontrada nas hemácias e transporta
+                            oxigênio pelo sangue. É formada por quatro subunidades,
+                            cada uma contendo um grupo heme capaz de se ligar
+                            a uma molécula de oxigênio.
+                        </p>
+
+                        <p>
+                            A ligação de uma molécula de oxigênio facilita
+                            a ligação das próximas moléculas. Esse fenômeno
+                            é chamado de <b>cooperatividade positiva</b>.
+                        </p>
+
+                        <p>
+                            A hemoglobina também sofre influência do pH,
+                            do dióxido de carbono (CO₂) e do
+                            2,3-bisfosfoglicerato (2,3-BPG), fatores que
+                            ajudam a regular a liberação de oxigênio
+                            nos tecidos.
+                        </p>
+
+                        <div class="resumo-agua">
+
+                            <h3>Resumo final: o que você precisa lembrar?</h3>
+
+                            <ul>
+                                <li>
+                                    Os aminoácidos são as unidades que formam
+                                    as proteínas.
+                                </li>
+
+                                <li>
+                                    O grupo R determina as características
+                                    de cada aminoácido.
+                                </li>
+
+                                <li>
+                                    A ligação peptídica une os aminoácidos
+                                    com liberação de água.
+                                </li>
+
+                                <li>
+                                    As proteínas apresentam quatro níveis
+                                    de organização estrutural.
+                                </li>
+
+                                <li>
+                                    A desnaturação altera a conformação
+                                    da proteína e pode causar perda de função.
+                                </li>
+
+                                <li>
+                                    As proteínas participam de funções
+                                    estruturais, enzimáticas, de transporte,
+                                    defesa, movimento e regulação.
+                                </li>
+
+                                <li>
+                                    A mioglobina armazena oxigênio nos músculos,
+                                    enquanto a hemoglobina transporta oxigênio
+                                    pelo sangue.
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </div>
+
+            <!-- Opções de estudo -->
+            <div class="opcoes-tampao">
+
+                <a href="{{ url_for('jogo_proteinas') }}"
+                   class="botao-tampao">
+
+                    <span>🎮</span>
+
+                    <h2>Jogo</h2>
+
+                    <p>
+                        Aprenda de forma interativa.
+                    </p>
+
+                </a>
+
+                <a href="{{ url_for('exercicios_proteinas') }}"
+                   class="botao-tampao">
+
+                    <span>📝</span>
+
+                    <h2>Exercícios de fixação</h2>
+
+                    <p>
+                        Teste seus conhecimentos.
+                    </p>
+
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('materias') }}"
+               class="voltar">
+
+                Voltar às matérias
+
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

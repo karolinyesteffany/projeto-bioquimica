@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matérias - Bioquímica</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="pagina-materias">
+
+    <main class="area-materias">
+
+        <section class="painel-materias">
+
+            <h1>Matérias de Bioquímica</h1>
+
+            <p>Escolha a matéria que deseja estudar.</p>
+
+            <div class="lista-materias">
+
+                <a href="{{ url_for('agua') }}"
+                   class="card-materia agua">
+                    <h2>Água e Soluções</h2>
+                </a>
+
+                <a href="{{ url_for('metodos') }}"
+                   class="card-materia metodos">
+                    <h2>Métodos de Estudos em Bioquímica</h2>
+                </a>
+
+                <a href="{{ url_for('proteinas') }}"
+                   class="card-materia proteinas">
+                    <h2>Proteínas</h2>
+                </a>
+
+                <a href="{{ url_for('enzimas') }}"
+                   class="card-materia enzimas">
+                    <h2>Enzimas</h2>
+                </a>
+
+                <a href="{{ url_for('carboidratos') }}"
+                   class="card-materia carboidratos">
+                    <h2>Carboidratos</h2>
+                </a>
+
+                <a href="{{ url_for('acidos_nucleicos') }}"
+                   class="card-materia acidos-nucleicos">
+                    <h2>Ácidos nucleicos</h2>
+                </a>
+
+                <a href="{{ url_for('lipideos') }}"
+                   class="card-materia lipideos">
+                    <h2>Lipídeos</h2>
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('inicio') }}" class="voltar">
+                Voltar
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

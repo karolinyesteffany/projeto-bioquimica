@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio do Tampão</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#14202e;--mut:#5b6b7c;--ac:#0f766e;--ok:#15803d;--okb:#dcfce7;--er:#b91c1c;--erb:#fee2e2;--bd:#d5dde6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--tx:#e6edf3;--mut:#9aa9b8;--ac:#2dd4bf;--ok:#4ade80;--okb:#12351f;--er:#f87171;--erb:#3a1818;--bd:#2c3b4a}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--tx:#e6edf3;--mut:#9aa9b8;--ac:#2dd4bf;--ok:#4ade80;--okb:#12351f;--er:#f87171;--erb:#3a1818;--bd:#2c3b4a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:12px}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;gap:8px;flex-wrap:wrap}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:12px;margin-top:8px;font:inherit;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.er{background:var(--erb);border-color:var(--er)}
+.fb{margin-top:14px;padding:12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px;min-height:48px}
+:root:not([data-theme="light"]) .btn{color:#06201c}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:.8rem;color:var(--mut);margin-bottom:8px}
+.big{font-size:2.4rem;font-weight:700;color:var(--ac)}
+.hide{display:none}
+</style></head><body><main>
+<h1>🧪 Desafio do Tampão</h1>
+<div class="top"><span>Bioquímica · Engenharia Biomédica</span><span id="st"></span></div>
+<div class="bar"><i id="pg"></i></div>
+<div id="game" class="card"></div>
+</main>
+<script>
+var Q=[
+{t:"Conceito",q:"Um sistema tampão é tipicamente formado por:",o:["Ácido forte e base forte","Ácido fraco e sua base conjugada","Sal neutro e água","Ácido forte e seu sal"],a:1,e:"O par ácido fraco/base conjugada (ou base fraca/ácido conjugado) consome tanto H⁺ quanto OH⁻ adicionados, atenuando variações de pH."},
+{t:"Henderson-Hasselbalch",q:"Qual é a equação de Henderson-Hasselbalch?",o:["pH = pKa − log([A⁻]/[HA])","pH = pKa + log([A⁻]/[HA])","pH = pKa + log([HA]/[A⁻])","pH = −log[H⁺] + pKa"],a:1,e:"pH = pKa + log([A⁻]/[HA]). Quanto mais base conjugada em relação ao ácido, maior o pH."},
+{t:"Henderson-Hasselbalch",q:"Quando [A⁻] = [HA], o pH da solução tampão é:",o:["7,0","Igual ao pKa","Igual a 2 × pKa","Zero"],a:1,e:"Se a razão é 1, log(1) = 0 e pH = pKa. É o ponto de máxima capacidade tamponante."},
+{t:"Cálculo",q:"Um tampão acetato (pKa = 4,76) tem [acetato]/[ác. acético] = 10. Qual o pH?",o:["3,76","4,76","5,76","6,76"],a:2,e:"pH = 4,76 + log(10) = 4,76 + 1 = 5,76."},
+{t:"Faixa de ação",q:"A faixa de pH em que um tampão é mais eficaz é aproximadamente:",o:["pKa ± 1","pKa ± 3","pH 6 a 8, sempre","Só exatamente no pKa"],a:0,e:"Entre razões 1:10 e 10:1, a faixa é pKa ± 1. Fora dela, o sistema perde muito poder de tamponamento."},
+{t:"Ação do tampão",q:"Ao adicionar HCl a um tampão acetato, o que ocorre?",o:["O acetato converte H⁺ em ácido acético, e o pH cai pouco","O ácido acético se dissocia mais e o pH sobe","O HCl é neutralizado pela água","O pH cai drasticamente"],a:0,e:"A base conjugada (acetato) captura o H⁺: A⁻ + H⁺ → HA. A razão [A⁻]/[HA] muda levemente e o pH varia pouco."},
+{t:"Fisiologia",q:"Qual é o principal sistema tampão do plasma sanguíneo?",o:["Fosfato","Bicarbonato / ácido carbônico","Acetato","Citrato"],a:1,e:"O par HCO₃⁻/H₂CO₃ (em equilíbrio com CO₂ dissolvido) é o principal tampão extracelular, regulado por pulmões e rins."},
+{t:"Fisiologia",q:"No plasma (pH 7,4; pKa aparente do bicarbonato = 6,1), a razão [HCO₃⁻]/[H₂CO₃] é de cerca de:",o:["1 : 1","5 : 1","20 : 1","100 : 1"],a:2,e:"7,4 − 6,1 = 1,3 e 10^1,3 ≈ 20. O plasma opera fora da faixa ideal do pKa, mas a regulação respiratória e renal compensa."},
+{t:"Capacidade tamponante",q:"A capacidade tamponante é maior quando:",o:["A concentração total é baixa e o pH está longe do pKa","A concentração total é alta e o pH está próximo do pKa","Só há ácido, sem base conjugada","O pH é exatamente 7"],a:1,e:"Mais moléculas de tampão = mais H⁺/OH⁻ absorvidos. E próximo do pKa há quantidades equilibradas de HA e A⁻."},
+{t:"Clínica",q:"Na hiperventilação intensa, ocorre queda do CO₂ no sangue. Qual o efeito no pH?",o:["Acidose respiratória (pH cai)","Alcalose respiratória (pH sobe)","Acidose metabólica","Nenhuma alteração"],a:1,e:"Menos CO₂ → menos H₂CO₃ → menos H⁺ → pH sobe: alcalose respiratória."}
+];
+var i=0,sc=0,ans=false,ord=[],g=document.getElementById("game");
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function start(){i=0;sc=0;ord=sh(Q.map(function(_,k){return k}));show()}
+function show(){
+ ans=false;var d=Q[ord[i]],idx=sh([0,1,2,3]);
+ document.getElementById("st").textContent="Questão "+(i+1)+"/"+Q.length+" · ⭐ "+sc;
+ document.getElementById("pg").style.width=(i/Q.length*100)+"%";
+ g.innerHTML='<span class="tag"></span><p class="q"></p><div id="os"></div><div id="fb"></div>';
+ g.querySelector(".tag").textContent=d.t;g.querySelector(".q").textContent=d.q;
+ var os=document.getElementById("os");
+ idx.forEach(function(k){var b=document.createElement("button");b.className="opt";b.textContent=d.o[k];b.onclick=function(){pick(k,b)};b.dataset.k=k;os.appendChild(b)})
+}
+function pick(k,b){
+ if(ans)return;ans=true;var d=Q[ord[i]],ok=k==d.a;if(ok)sc++;
+ document.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(+x.dataset.k==d.a)x.classList.add("ok")});
+ if(!ok)b.classList.add("er");
+ var f=document.getElementById("fb");
+ f.innerHTML='<div class="fb"><b></b> <span></span></div><button class="btn" id="nx"></button>';
+ f.querySelector("b").textContent=ok?"✅ Correto!":"❌ Não foi dessa vez.";
+ f.querySelector("span").textContent=d.e;
+ var n=document.getElementById("nx");n.textContent=i<Q.length-1?"Próxima →":"Ver resultado";
+ n.onclick=function(){i++;i<Q.length?show():end()};
+ document.getElementById("st").textContent="Questão "+(i+1)+"/"+Q.length+" · ⭐ "+sc
+}
+function end(){
+ document.getElementById("pg").style.width="100%";
+ var p=Math.round(sc/Q.length*100),m=p==100?"Perfeito! Você domina o assunto. 🏆":p>=70?"Muito bom! Revise os pontos que errou. 👏":p>=40?"Bom começo, vale revisar Henderson-Hasselbalch e pKa. 📚":"Releia o conteúdo e tente de novo, você chega lá! 💪";
+ g.innerHTML='<div style="text-align:center"><div class="big">'+sc+'/'+Q.length+'</div><p></p><button class="btn">Jogar novamente</button></div>';
+ g.querySelector("p").textContent=m;g.querySelector(".btn").onclick=start;
+ document.getElementById("st").textContent="Fim de jogo"
+}
+start();
+</script></body></html>

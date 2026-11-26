@@ -1,0 +1,469 @@
+/* =================================
+   PÁGINAS DA MATÉRIA TAMPÃO
+================================= */
+
+.pagina-tampao {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background-image: url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* Área central */
+
+.area-tampao {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+
+/* Painel principal */
+
+.painel-tampao {
+    width: 100%;
+    max-width: 850px;
+
+    padding: 45px;
+
+    background-color: rgba(255, 255, 255, 0.90);
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
+}
+
+
+.painel-tampao h1 {
+    color: #49335E;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+
+.painel-tampao > p {
+    color: #6F6578;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+
+/* Organização dos dois botões */
+
+.opcoes-tampao {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+/* Botões */
+
+.botao-tampao {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 210px;
+
+    padding: 25px;
+
+    background-color: rgba(220, 202, 240, 0.85);
+
+    border: 2px solid #C4A5DE;
+    border-radius: 15px;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+.botao-tampao:hover {
+    background-color: #DCCAF0;
+    transform: translateY(-5px);
+}
+
+
+.botao-tampao span {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+
+.botao-tampao h2 {
+    color: #49335E;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+
+.botao-tampao p {
+    color: #634D78;
+    font-size: 15px;
+}
+
+
+/* Link para voltar */
+
+.voltar {
+    display: inline-block;
+
+    margin-top: 30px;
+
+    color: #76518F;
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   PÁGINA DOS EXERCÍCIOS
+================================= */
+
+.area-exercicios {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 35px 20px;
+}
+
+
+.painel-exercicios {
+    width: 100%;
+    max-width: 1000px;
+
+    padding: 30px;
+
+    background-color: rgba(255, 255, 255, 0.94);
+
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+
+.painel-exercicios h1 {
+    color: #49335E;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+
+.painel-exercicios > p {
+    color: #6F6578;
+    margin-bottom: 25px;
+}
+
+
+/* Área onde aparece o questionário */
+
+.quadro-jogo {
+    width: 100%;
+    height: 900px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: white;
+}
+
+
+/* =========================================
+   CONTEÚDO DE ÁGUA E SOLUÇÕES
+========================================= */
+
+.conteudo-agua {
+    width: 100%;
+    margin: 25px auto;
+    text-align: left;
+}
+
+
+/* Caixa expansível */
+
+.topico-agua {
+    width: 100%;
+    border: 1px solid #d8c6ee;
+    border-radius: 12px;
+    background-color: #faf7ff;
+    overflow: hidden;
+}
+
+
+/* Título que abre e fecha o conteúdo */
+
+.topico-agua summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px;
+    background-color: #eee4fa;
+    color: #573b78;
+    font-size: 19px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+
+/* Remove a seta padrão do navegador */
+
+.topico-agua summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Seta personalizada */
+
+.seta-agua {
+    width: 11px;
+    height: 11px;
+    border-right: 3px solid #76539d;
+    border-bottom: 3px solid #76539d;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    margin-right: 5px;
+}
+
+
+/* Quando o conteúdo estiver aberto, a seta aponta para cima */
+
+.topico-agua[open] .seta-agua {
+    transform: rotate(225deg);
+}
+
+
+/* Área interna do conteúdo */
+
+.texto-agua {
+    padding: 25px;
+    color: #39313f;
+    line-height: 1.75;
+    font-size: 16px;
+}
+
+
+.texto-agua h2 {
+    color: #704b98;
+    font-size: 21px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+
+.texto-agua h3 {
+    color: #805ca5;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+
+.texto-agua p {
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+
+.texto-agua ul {
+    padding-left: 25px;
+    margin-bottom: 18px;
+}
+
+
+.texto-agua li {
+    margin-bottom: 7px;
+}
+
+
+.texto-agua hr {
+    border: none;
+    border-top: 1px solid #ddcdea;
+    margin: 30px 0;
+}
+
+
+/* Tabela */
+
+.tabela-agua {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+
+.tabela-agua table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+
+.tabela-agua th,
+.tabela-agua td {
+    border: 1px solid #e0d5eb;
+    padding: 11px;
+    text-align: left;
+}
+
+
+.tabela-agua th {
+    background-color: #e9ddf5;
+    color: #573b78;
+}
+
+
+.tabela-agua tr:nth-child(even) {
+    background-color: #f8f4fc;
+}
+
+
+/* Ilustrações */
+
+.ilustracao-agua {
+    width: 100%;
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #e5d9f0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+.ilustracao-agua svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+.legenda-agua {
+    color: #766b80;
+    font-size: 13px;
+    text-align: center !important;
+    margin: 10px 0 0 !important;
+}
+
+
+/* Fórmula química */
+
+.formula-agua {
+    background-color: #f0e7fa;
+    border-left: 4px solid #9872bd;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
+    text-align: center;
+    color: #573b78;
+    font-size: 19px;
+    font-weight: bold;
+    overflow-x: auto;
+}
+
+
+/* Resumo final */
+
+.resumo-agua {
+    background-color: #eee4fa;
+    border-left: 5px solid #9872bd;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+
+.resumo-agua h3 {
+    margin-top: 0;
+    color: #573b78;
+}
+
+
+.resumo-agua p {
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   ADAPTAÇÃO PARA CELULARES
+================================= */
+
+@media (max-width: 650px) {
+
+    .painel-tampao {
+        padding: 25px 18px;
+    }
+
+    .painel-tampao h1 {
+        font-size: 26px;
+    }
+
+    .opcoes-tampao {
+        grid-template-columns: 1fr;
+    }
+
+    .botao-tampao {
+        min-height: 160px;
+    }
+
+    .painel-exercicios {
+        padding: 15px;
+    }
+
+    .painel-exercicios h1 {
+        font-size: 24px;
+    }
+
+    .quadro-jogo {
+        height: 1000px;
+    }
+
+    .topico-agua summary {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    .texto-agua {
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .texto-agua h2 {
+        font-size: 19px;
+    }
+
+    .texto-agua h3 {
+        font-size: 17px;
+    }
+
+    .formula-agua {
+        font-size: 16px;
+    }
+}

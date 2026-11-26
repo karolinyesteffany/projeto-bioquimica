@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogo - Métodos de Estudo em Bioquímica</title>
+
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --tx: #14202e;
+            --mut: #5b6b7c;
+            --ac: #0f766e;
+            --ac2: #7c3aed;
+            --ok: #15803d;
+            --er: #b45309;
+            --bd: #c5d0db;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1720;
+                --card: #18232f;
+                --tx: #e6edf3;
+                --mut: #9aa9b8;
+                --ac: #2dd4bf;
+                --ac2: #a78bfa;
+                --ok: #4ade80;
+                --er: #fbbf24;
+                --bd: #34495c;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1720;
+            --card: #18232f;
+            --tx: #e6edf3;
+            --mut: #9aa9b8;
+            --ac: #2dd4bf;
+            --ac2: #a78bfa;
+            --ok: #4ade80;
+            --er: #fbbf24;
+            --bd: #34495c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+        }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 20px 16px 35px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+
+        .subtitulo {
+            color: var(--mut);
+            font-size: .92rem;
+            margin: 4px 0 18px;
+        }
+
+        .voltar {
+            display: inline-block;
+            color: var(--ac);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-weight: 600;
+            font-size: .92rem;
+            margin-bottom: 8px;
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--bd);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--ac);
+            transition: width .3s;
+        }
+
+        .sc {
+            perspective: 1200px;
+            margin-top: 16px;
+        }
+
+        .cd {
+            display: grid;
+            transform-style: preserve-3d;
+            transition: transform .5s;
+            cursor: pointer;
+            min-height: 280px;
+        }
+
+        .cd.fl {
+            transform: rotateY(180deg);
+        }
+
+        .f {
+            grid-area: 1/1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--card);
+            border: 2px solid var(--ac);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .bk {
+            transform: rotateY(180deg);
+            border-color: var(--ac2);
+        }
+
+        .tag {
+            font-size: .78rem;
+            color: var(--mut);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 2px 10px;
+        }
+
+        .q {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .a {
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .hint {
+            color: var(--mut);
+            font-size: .82rem;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            flex: 1;
+            border: 0;
+            border-radius: 10px;
+            padding: 13px 16px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: 48px;
+            background: var(--ac);
+            color: #ffffff;
+        }
+
+        :root:not([data-theme="light"]) .btn {
+            color: #06201c;
+        }
+
+        .btn.ok {
+            background: var(--ok);
+        }
+
+        .btn.er {
+            background: var(--er);
+        }
+
+        .btn.g {
+            background: var(--card);
+            color: var(--tx);
+            border: 2px solid var(--bd);
+        }
+
+        :root:not([data-theme="light"]) .btn.g {
+            color: var(--tx);
+        }
+
+        .btn:hover {
+            filter: brightness(.95);
+        }
+
+        .hide {
+            display: none;
+        }
+
+        #end {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .big {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 16px 12px 30px;
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .cd {
+                min-height: 300px;
+            }
+
+            .q {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Botão para voltar à página de Métodos -->
+        <a href="{{ url_for('metodos') }}" class="voltar">
+            ← Voltar para Métodos de Estudo
+        </a>
+
+        <h1>🧬 Flashcards: Métodos de Estudo em Bioquímica</h1>
+
+        <p class="subtitulo">
+            Leia a frente, vire a carta para ver a resposta e marque
+            se você sabe ou se precisa revisar.
+        </p>
+
+        <!-- Progresso do jogo -->
+        <div class="top">
+            <span id="p"></span>
+            <span id="c"></span>
+        </div>
+
+        <div class="bar">
+            <i id="pg"></i>
+        </div>
+
+        <!-- Área das cartas -->
+        <div id="game">
+
+            <div class="sc">
+
+                <div class="cd" id="cd">
+
+                    <!-- Frente da carta -->
+                    <div class="f">
+
+                        <span class="tag" id="t1"></span>
+
+                        <p class="q" id="q"></p>
+
+                        <span class="hint">
+                            Toque para virar
+                        </span>
+
+                    </div>
+
+                    <!-- Verso da carta -->
+                    <div class="f bk">
+
+                        <span class="tag" id="t2"></span>
+
+                        <p class="a" id="a"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Botão para virar -->
+            <div class="row" id="r1">
+
+                <button class="btn" id="vr">
+                    Virar carta
+                </button>
+
+            </div>
+
+            <!-- Botões de avaliação -->
+            <div class="row hide" id="r2">
+
+                <button class="btn er" id="rv">
+                    🔁 Preciso revisar
+                </button>
+
+                <button class="btn ok" id="sb">
+                    ✅ Sei
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Resultado final -->
+        <div id="end" class="hide"></div>
+
+    </main>
+
+    <script>
+
+        // ==========================================
+        // CARTAS DO JOGO
+        // ==========================================
+
+        var D = [
+
+            [
+                "2.1 Qualitativos",
+                "O que é um método qualitativo em Bioquímica?",
+                "Identifica a presença ou a ausência de uma substância na amostra, sem medir a quantidade."
+            ],
+
+            [
+                "2.1 Qualitativos",
+                "Qual sinal costuma indicar resultado positivo em um teste qualitativo?",
+                "Uma mudança de cor ou a formação de precipitado."
+            ],
+
+            [
+                "2.1 Qualitativos",
+                "Para que serve o teste do biureto?",
+                "Detecta proteínas (ligações peptídicas): a cor passa a violeta/roxa."
+            ],
+
+            [
+                "2.1 Qualitativos",
+                "Para que serve o teste de Benedict?",
+                "Detecta açúcares redutores: forma um precipitado de cor alaranjada/tijolo após aquecimento."
+            ],
+
+            [
+                "2.1 Qualitativos",
+                "Para que serve o teste do lugol (iodo)?",
+                "Detecta amido: a solução fica azul-escura."
+            ],
+
+            [
+                "2.2 Quantitativos",
+                "O que é um método quantitativo?",
+                "Determina a quantidade ou a concentração de uma substância na amostra."
+            ],
+
+            [
+                "2.2 Quantitativos",
+                "O que é uma curva de calibração (curva-padrão)?",
+                "Gráfico de absorbância × concentração de soluções-padrão, usado para descobrir a concentração de uma amostra desconhecida."
+            ],
+
+            [
+                "2.2 Quantitativos",
+                "Qual é a função do “branco” na análise?",
+                "É a solução com todos os reagentes, exceto a substância analisada. Serve para zerar o aparelho e descontar a absorção do reagente ou do solvente."
+            ],
+
+            [
+                "2.2 Quantitativos",
+                "Qual a diferença central entre método qualitativo e quantitativo?",
+                "O qualitativo responde “tem ou não tem?”. O quantitativo responde “quanto tem?”."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "Qual é o princípio da espectrofotometria?",
+                "Medir a quantidade de luz absorvida por uma solução em um determinado comprimento de onda."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "O que diz a Lei de Beer-Lambert?",
+                "A = ε · l · c: a absorbância é proporcional à concentração (c), ao caminho óptico (l) e à absortividade molar (ε)."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "O que é transmitância e como se relaciona com a absorbância?",
+                "Transmitância (T) é a fração da luz que atravessa a amostra (T = I/I₀). A = −log T."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "Por que se usa o comprimento de onda de máxima absorção (λ máx)?",
+                "Porque a substância absorve mais nele, o que dá maior sensibilidade e menor erro na medida."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "Quais são os componentes básicos de um espectrofotômetro?",
+                "Fonte de luz, monocromador (seleciona o comprimento de onda), cubeta com a amostra e detector."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "Qual é a principal limitação da Lei de Beer-Lambert?",
+                "Vale para soluções diluídas: em concentrações muito altas, a relação entre absorbância e concentração deixa de ser linear."
+            ],
+
+            [
+                "2.3 Espectrofotometria",
+                "Qual é a unidade da absorbância?",
+                "Nenhuma: ela é adimensional."
+            ]
+
+        ];
+
+
+        // ==========================================
+        // VARIÁVEIS DO JOGO
+        // ==========================================
+
+        var $ = function(id) {
+            return document.getElementById(id);
+        };
+
+        var q = [];
+        var pos = 0;
+        var st = {};
+        var fl = false;
+        var total = D.length;
+
+
+        // ==========================================
+        // EMBARALHAR AS CARTAS
+        // ==========================================
+
+        function sh(a) {
+
+            a = a.slice();
+
+            for (var k = a.length - 1; k > 0; k--) {
+
+                var j = Math.floor(Math.random() * (k + 1));
+
+                var x = a[k];
+
+                a[k] = a[j];
+
+                a[j] = x;
+
+            }
+
+            return a;
+        }
+
+
+        // ==========================================
+        // INICIAR O JOGO
+        // ==========================================
+
+        function start(ids) {
+
+            q = sh(ids);
+
+            pos = 0;
+
+            $("end").className = "hide";
+
+            $("game").className = "";
+
+            show();
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR A CARTA ATUAL
+        // ==========================================
+
+        function show() {
+
+            fl = false;
+
+            $("cd").classList.remove("fl");
+
+            $("r1").className = "row";
+
+            $("r2").className = "row hide";
+
+            var d = D[q[pos]];
+
+            $("t1").textContent = d[0];
+
+            $("t2").textContent = d[0];
+
+            $("q").textContent = d[1];
+
+            $("a").textContent = d[2];
+
+            upd();
+
+        }
+
+
+        // ==========================================
+        // CONTAR CARTAS MARCADAS
+        // ==========================================
+
+        function cnt(k) {
+
+            var n = 0;
+
+            for (var i in st) {
+
+                if (st[i] == k) {
+                    n++;
+                }
+
+            }
+
+            return n;
+
+        }
+
+
+        // ==========================================
+        // ATUALIZAR O PROGRESSO
+        // ==========================================
+
+        function upd() {
+
+            $("p").textContent =
+                "Carta " + (pos + 1) + " de " + q.length;
+
+            $("c").textContent =
+                "✅ Sei: " + cnt("s") +
+                "  ·  🔁 Revisar: " + cnt("r");
+
+            $("pg").style.width =
+                (pos / q.length * 100) + "%";
+
+        }
+
+
+        // ==========================================
+        // VIRAR A CARTA
+        // ==========================================
+
+        function flip() {
+
+            if (fl) {
+                return;
+            }
+
+            fl = true;
+
+            $("cd").classList.add("fl");
+
+            $("r1").className = "row hide";
+
+            $("r2").className = "row";
+
+        }
+
+
+        // ==========================================
+        // MARCAR A CARTA
+        // ==========================================
+
+        function mark(k) {
+
+            st[q[pos]] = k;
+
+            pos++;
+
+            if (pos < q.length) {
+
+                show();
+
+            } else {
+
+                end();
+
+            }
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR RESULTADO FINAL
+        // ==========================================
+
+        function end() {
+
+            $("pg").style.width = "100%";
+
+            $("game").className = "hide";
+
+            var s = cnt("s");
+
+            var r = cnt("r");
+
+            var e = $("end");
+
+            e.className = "";
+
+            e.innerHTML =
+                "<p class='big'></p>" +
+                "<p></p>" +
+                "<div class='row'></div>";
+
+            e.firstChild.textContent =
+                r == 0
+                    ? "🏆 Você marcou que sabe todas as cartas!"
+                    : "Fim da rodada";
+
+            e.children[1].textContent =
+                "✅ Sei: " + s +
+                " · 🔁 Preciso revisar: " + r +
+                " (de " + total + ")";
+
+            var row = e.lastChild;
+
+
+            // Botão para revisar somente as cartas marcadas
+
+            if (r > 0) {
+
+                var b = document.createElement("button");
+
+                b.className = "btn er";
+
+                b.textContent = "🔁 Revisar só as marcadas";
+
+                b.onclick = function() {
+
+                    var ids = [];
+
+                    for (var i in st) {
+
+                        if (st[i] == "r") {
+
+                            ids.push(+i);
+
+                        }
+
+                    }
+
+                    ids.forEach(function(i) {
+
+                        delete st[i];
+
+                    });
+
+                    start(ids);
+
+                };
+
+                row.appendChild(b);
+
+            }
+
+
+            // Botão para recomeçar todas as cartas
+
+            var a = document.createElement("button");
+
+            a.className = "btn g";
+
+            a.textContent = "Recomeçar tudo";
+
+            a.onclick = function() {
+
+                st = {};
+
+                start(D.map(function(_, i) {
+                    return i;
+                }));
+
+            };
+
+            row.appendChild(a);
+
+            $("p").textContent = "Concluído";
+
+        }
+
+
+        // ==========================================
+        // AÇÕES DOS BOTÕES
+        // ==========================================
+
+        $("cd").onclick = flip;
+
+        $("vr").onclick = flip;
+
+        $("rv").onclick = function() {
+            mark("r");
+        };
+
+        $("sb").onclick = function() {
+            mark("s");
+        };
+
+
+        // ==========================================
+        // COMEÇAR COM TODAS AS CARTAS
+        // ==========================================
+
+        start(D.map(function(_, i) {
+            return i;
+        }));
+
+    </script>
+
+</body>
+</html>
