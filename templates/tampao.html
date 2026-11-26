@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tampão - Bioquímica</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/tampao.css') }}">
+</head>
+
+<body class="pagina-tampao">
+
+    <main class="area-tampao">
+
+        <section class="painel-tampao">
+
+            <h1>Matéria: Tampão</h1>
+
+            <p>
+                Escolha como deseja estudar o conteúdo.
+            </p>
+
+            <div class="opcoes-tampao">
+
+                <!-- Botão Jogo -->
+                <a href="{{ url_for('jogo_tampao') }}"
+                   class="botao-tampao">
+
+                    <span>🎮</span>
+                    <h2>Jogo</h2>
+
+                    <p>
+                        Aprenda de forma interativa.
+                    </p>
+
+                </a>
+
+
+                <!-- Botão Exercícios -->
+                <a href="{{ url_for('exercicios_tampao') }}"
+                   class="botao-tampao">
+
+                    <span>📝</span>
+                    <h2>Exercícios de fixação</h2>
+
+                    <p>
+                        Teste seus conhecimentos.
+                    </p>
+
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('materias') }}"
+               class="voltar">
+                Voltar às matérias
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

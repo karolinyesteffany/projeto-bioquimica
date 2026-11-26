@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ácidos Nucleicos - Bioquímica</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =====================================
+           PÁGINA DE ÁCIDOS NUCLEICOS
+        ===================================== */
+
+        body.pagina-acidos-nucleicos {
+            min-height: 100vh;
+
+            background-image: url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+
+        /* Área principal */
+
+        .area-acidos-nucleicos {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+
+        /* Painel central */
+
+        .painel-acidos-nucleicos {
+            width: 100%;
+            max-width: 750px;
+
+            background-color: rgba(255, 255, 255, 0.90);
+
+            padding: 45px;
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
+        }
+
+
+        /* Título */
+
+        .painel-acidos-nucleicos h1 {
+            color: #49335E;
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+
+
+        /* Ícone */
+
+        .icone-acidos-nucleicos {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+
+        /* Caixa de aviso */
+
+        .aviso-acidos-nucleicos {
+            background-color: rgba(220, 202, 240, 0.65);
+
+            padding: 25px;
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .aviso-acidos-nucleicos h2 {
+            color: #49335E;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .aviso-acidos-nucleicos p {
+            color: #634D78;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+
+        /* Botão voltar */
+
+        .painel-acidos-nucleicos .voltar {
+            display: inline-block;
+
+            background-color: #A77BC8;
+            color: #FFFFFF;
+
+            text-decoration: none;
+            font-size: 17px;
+
+            padding: 13px 35px;
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .painel-acidos-nucleicos .voltar:hover {
+            background-color: #895DAE;
+            transform: scale(1.04);
+        }
+
+
+        /* Adaptação para celulares */
+
+        @media (max-width: 600px) {
+
+            .painel-acidos-nucleicos {
+                padding: 25px 18px;
+            }
+
+            .painel-acidos-nucleicos h1 {
+                font-size: 27px;
+            }
+
+            .aviso-acidos-nucleicos h2 {
+                font-size: 21px;
+            }
+
+            .aviso-acidos-nucleicos p {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="pagina-acidos-nucleicos">
+
+    <main class="area-acidos-nucleicos">
+
+        <section class="painel-acidos-nucleicos">
+
+            <div class="icone-acidos-nucleicos">
+                🧬
+            </div>
+
+            <h1>Ácidos nucleicos</h1>
+
+            <div class="aviso-acidos-nucleicos">
+
+                <h2>Conteúdo em atualização!</h2>
+
+                <p>
+                    Estamos preparando os materiais de estudo sobre
+                    Ácidos nucleicos. Em breve, você poderá acessar
+                    a explicação do conteúdo, os exercícios de fixação
+                    e o jogo para testar seus conhecimentos.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('materias') }}" class="voltar">
+                Voltar às matérias
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

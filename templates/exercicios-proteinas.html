@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Quiz: Proteínas</title>
+
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #fff;
+            --tx: #14202e;
+            --mut: #5b6b7c;
+            --ac: #0f766e;
+            --ok: #15803d;
+            --okb: #dcfce7;
+            --er: #b91c1c;
+            --erb: #fee2e2;
+            --bd: #d5dde6;
+            box-sizing: border-box;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1720;
+                --card: #18232f;
+                --tx: #e6edf3;
+                --mut: #9aa9b8;
+                --ac: #2dd4bf;
+                --ok: #4ade80;
+                --okb: #12351f;
+                --er: #f87171;
+                --erb: #3a1818;
+                --bd: #2c3b4a;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1720;
+            --card: #18232f;
+            --tx: #e6edf3;
+            --mut: #9aa9b8;
+            --ac: #2dd4bf;
+            --ok: #4ade80;
+            --okb: #12351f;
+            --er: #f87171;
+            --erb: #3a1818;
+            --bd: #2c3b4a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            color: var(--mut);
+            font-size: .9rem;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--bd);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ac);
+            width: 0;
+            transition: width .3s;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 12px;
+        }
+
+        .q {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--bg);
+            color: var(--tx);
+            border: 2px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 8px;
+            font: inherit;
+            cursor: pointer;
+            min-height: 48px;
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color: var(--ac);
+        }
+
+        .opt.ok {
+            background: var(--okb);
+            border-color: var(--ok);
+        }
+
+        .opt.er {
+            background: var(--erb);
+            border-color: var(--er);
+        }
+
+        .fb {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--bg);
+            border-left: 4px solid var(--ac);
+        }
+
+        .btn {
+            background: var(--ac);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 14px;
+            min-height: 48px;
+        }
+
+        :root:not([data-theme="light"]) .btn {
+            color: #06201c;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: .8rem;
+            color: var(--mut);
+            margin-bottom: 8px;
+        }
+
+        .big {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--ac);
+            text-align: center;
+        }
+
+        .mi {
+            border-left: 4px solid var(--er);
+            padding: 6px 10px;
+            margin: 6px 0;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: .9rem;
+        }
+
+        h2 {
+            font-size: 1rem;
+            margin: 16px 0 6px;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--mut);
+            text-decoration: none;
+        }
+
+        .voltar:hover {
+            color: var(--ac);
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>🧬 Quiz: Proteínas</h1>
+
+    <div class="top">
+        <span>Bioquímica · Engenharia Biomédica</span>
+        <span id="st"></span>
+    </div>
+
+    <div class="bar">
+        <i id="pg"></i>
+    </div>
+
+    <div id="game" class="card"></div>
+
+    <a href="{{ url_for('proteinas') }}" class="voltar">
+        ← Voltar para Proteínas
+    </a>
+
+</main>
+
+<script>
+
+var Q = [
+
+{
+t:"3.1 Aminoácidos",
+q:"O que está ligado ao carbono α de um aminoácido padrão?",
+o:[
+"Apenas um grupo amino e um grupo carboxila",
+"Grupo amino, grupo carboxila, hidrogênio e cadeia lateral (R)",
+"Dois grupos carboxila e uma cadeia lateral",
+"Um grupo fosfato e uma cadeia lateral"
+],
+a:1,
+e:"O carbono α liga-se a um grupo amino, um grupo carboxila, um átomo de hidrogênio e a cadeia lateral R, que varia entre os aminoácidos."
+},
+
+{
+t:"3.1 Aminoácidos",
+q:"Em pH fisiológico, um aminoácido simples existe principalmente como:",
+o:[
+"Cátion com carga +2",
+"Ânion com carga −2",
+"Zwitteríon (íon dipolar)",
+"Molécula apolar sem cargas"
+],
+a:2,
+e:"Em pH próximo de 7, o grupo amino fica protonado (–NH₃⁺) e o carboxila desprotonado (–COO⁻): é o zwitteríon, com carga líquida próxima de zero."
+},
+
+{
+t:"3.1 Peptídeos",
+q:"Um dipeptídeo é formado por quantos aminoácidos e quantas ligações peptídicas?",
+o:[
+"2 aminoácidos e 1 ligação",
+"2 aminoácidos e 2 ligações",
+"3 aminoácidos e 2 ligações",
+"1 aminoácido e 1 ligação"
+],
+a:0,
+e:"Dois aminoácidos unidos por uma única ligação peptídica."
+},
+
+{
+t:"3.1 Aminoácidos",
+q:"O que são aminoácidos essenciais?",
+o:[
+"Os que o organismo não sintetiza e que precisam vir da dieta",
+"Os que só existem em plantas",
+"Os que formam apenas o colágeno",
+"Os que o organismo produz em excesso"
+],
+a:0,
+e:"Aminoácidos essenciais não são sintetizados pelo organismo humano em quantidade suficiente e devem ser obtidos na alimentação."
+},
+
+{
+t:"3.1 Aminoácidos",
+q:"Qual aminoácido possui um grupo tiol (–SH) capaz de formar ponte dissulfeto?",
+o:[
+"Glicina",
+"Cisteína",
+"Serina",
+"Lisina"
+],
+a:1,
+e:"Duas cisteínas podem se oxidar e formar uma ponte dissulfeto (–S–S–), que estabiliza a estrutura de muitas proteínas."
+},
+
+{
+t:"3.1 Proteínas",
+q:"A sequência de aminoácidos de uma proteína é determinada diretamente por:",
+o:[
+"Pela temperatura da célula",
+"Pela sequência de nucleotídeos do gene",
+"Pelo pH do citoplasma",
+"Pelo número de ribossomos"
+],
+a:1,
+e:"A sequência de nucleotídeos do gene (DNA) é transcrita em mRNA e traduzida na sequência de aminoácidos da proteína."
+},
+
+{
+t:"3.2 Estrutura",
+q:"Que interação estabiliza principalmente α-hélices e folhas β?",
+o:[
+"Ligações de hidrogênio entre grupos da cadeia principal",
+"Ligações iônicas entre metais",
+"Ligações glicosídicas",
+"Pontes dissulfeto exclusivamente"
+],
+a:0,
+e:"Na estrutura secundária, ligações de hidrogênio entre os grupos C=O e N–H da cadeia principal mantêm os padrões repetitivos."
+},
+
+{
+t:"3.2 Estrutura",
+q:"Em uma proteína globular em meio aquoso, os aminoácidos apolares tendem a ficar:",
+o:[
+"Voltados para a água, na superfície",
+"No interior da proteína, longe da água",
+"Sempre na extremidade da cadeia",
+"Distribuídos sem nenhum padrão"
+],
+a:1,
+e:"O efeito hidrofóbico leva os resíduos apolares ao interior da proteína, enquanto os polares e carregados ficam na superfície, em contato com a água."
+},
+
+{
+t:"3.2 Estrutura",
+q:"O que diferencia a hemoglobina da mioglobina quanto à estrutura?",
+o:[
+"A hemoglobina tem estrutura quaternária, com 4 subunidades",
+"A mioglobina tem 4 subunidades",
+"A hemoglobina não possui estrutura terciária",
+"As duas têm exatamente a mesma estrutura quaternária"
+],
+a:0,
+e:"A hemoglobina é um tetrâmero (2 α + 2 β). A mioglobina é formada por uma única cadeia e não tem estrutura quaternária."
+},
+
+{
+t:"3.2 Estrutura",
+q:"Ao cozinhar um ovo, a clara endurece porque as proteínas:",
+o:[
+"Perdem a sequência de aminoácidos",
+"Sofrem desnaturação e perdem a estrutura tridimensional",
+"Transformam-se em carboidratos",
+"Ganham mais ligações peptídicas"
+],
+a:1,
+e:"O calor desnatura as proteínas: a estrutura 3D se desfaz e elas se agregam. A sequência de aminoácidos (estrutura primária) permanece."
+},
+
+{
+t:"3.3 Funções",
+q:"Qual é a principal função dos anticorpos (imunoglobulinas)?",
+o:[
+"Transporte de oxigênio",
+"Defesa do organismo",
+"Armazenamento de energia",
+"Sustentação do tecido conjuntivo"
+],
+a:1,
+e:"Anticorpos são proteínas do sistema imune que reconhecem e se ligam a antígenos específicos."
+},
+
+{
+t:"3.3 Funções",
+q:"O colágeno, a proteína mais abundante do corpo humano, tem principalmente função:",
+o:[
+"Estrutural, de sustentação",
+"Catalítica",
+"De transporte de oxigênio",
+"Hormonal"
+],
+a:0,
+e:"O colágeno é uma proteína fibrosa que dá resistência e sustentação à pele, aos ossos, aos tendões e a outros tecidos conjuntivos."
+}
+
+];
+
+var g = document.getElementById("game");
+var ord, i, sc, ans, miss;
+
+function sh(a) {
+
+    a = a.slice();
+
+    for (var k = a.length - 1; k > 0; k--) {
+
+        var j = Math.floor(Math.random() * (k + 1));
+
+        var t = a[k];
+
+        a[k] = a[j];
+        a[j] = t;
+
+    }
+
+    return a;
+}
+
+function start() {
+
+    ord = sh(Q.map(function(_, k) {
+        return k;
+    })).slice(0, 10);
+
+    i = 0;
+    sc = 0;
+    miss = [];
+
+    show();
+}
+
+function show() {
+
+    ans = false;
+
+    var d = Q[ord[i]];
+
+    var idx = sh([0,1,2,3]);
+
+    document.getElementById("st").textContent =
+        "Questão " + (i+1) + "/" + ord.length + " · ⭐ " + sc;
+
+    document.getElementById("pg").style.width =
+        (i / ord.length * 100) + "%";
+
+    g.innerHTML =
+        '<span class="tag"></span>' +
+        '<p class="q"></p>' +
+        '<div id="os"></div>' +
+        '<div id="fb"></div>';
+
+    g.querySelector(".tag").textContent = d.t;
+
+    g.querySelector(".q").textContent = d.q;
+
+    var os = document.getElementById("os");
+
+    idx.forEach(function(k) {
+
+        var b = document.createElement("button");
+
+        b.className = "opt";
+
+        b.textContent = d.o[k];
+
+        b.dataset.k = k;
+
+        b.onclick = function() {
+            pick(k, b);
+        };
+
+        os.appendChild(b);
+
+    });
+
+}
+
+function pick(k, b) {
+
+    if (ans) return;
+
+    ans = true;
+
+    var d = Q[ord[i]];
+
+    var ok = k == d.a;
+
+    if (ok) {
+        sc++;
+    } else {
+        miss.push(ord[i]);
+    }
+
+    document.querySelectorAll(".opt").forEach(function(x) {
+
+        x.disabled = true;
+
+        if (+x.dataset.k == d.a) {
+            x.classList.add("ok");
+        }
+
+    });
+
+    if (!ok) {
+        b.classList.add("er");
+    }
+
+    var f = document.getElementById("fb");
+
+    f.innerHTML =
+        '<div class="fb"><b></b> <span></span></div>' +
+        '<button class="btn" id="nx"></button>';
+
+    f.querySelector("b").textContent =
+        ok ? "✅ Correto!" : "❌ Não foi dessa vez.";
+
+    f.querySelector("span").textContent = d.e;
+
+    var n = document.getElementById("nx");
+
+    n.textContent =
+        i < ord.length - 1 ? "Próxima →" : "Ver resultado";
+
+    n.onclick = function() {
+
+        i++;
+
+        if (i < ord.length) {
+            show();
+        } else {
+            end();
+        }
+
+    };
+
+    document.getElementById("st").textContent =
+        "Questão " + (i+1) + "/" + ord.length + " · ⭐ " + sc;
+
+}
+
+function end() {
+
+    document.getElementById("pg").style.width = "100%";
+
+    var p = Math.round(sc / ord.length * 100);
+
+    var m =
+        p == 100
+        ? "Perfeito! Você domina as proteínas. 🏆"
+        : p >= 70
+        ? "Muito bom! Revise os pontos que errou. 👏"
+        : p >= 40
+        ? "Bom começo, vale revisar estruturas e aminoácidos. 📚"
+        : "Releia o conteúdo e tente de novo, você chega lá! 💪";
+
+    g.innerHTML =
+        '<div class="big"></div>' +
+        '<p style="text-align:center"></p>' +
+        '<div id="ml"></div>' +
+        '<div style="text-align:center">' +
+        '<button class="btn">Jogar novamente</button>' +
+        '</div>';
+
+    g.querySelector(".big").textContent =
+        sc + "/" + ord.length;
+
+    g.querySelector("p").textContent = m;
+
+    if (miss.length) {
+
+        var ml = document.getElementById("ml");
+
+        var h = document.createElement("h2");
+
+        h.textContent = "Para revisar";
+
+        ml.appendChild(h);
+
+        miss.forEach(function(k) {
+
+            var d = Q[k];
+
+            var x = document.createElement("div");
+
+            x.className = "mi";
+
+            x.textContent =
+                d.q + " → " + d.o[d.a] + ". " + d.e;
+
+            ml.appendChild(x);
+
+        });
+
+    }
+
+    g.querySelector(".btn").onclick = start;
+
+    document.getElementById("st").textContent = "Fim de jogo";
+
+}
+
+start();
+
+</script>
+
+</body>
+</html>
